@@ -26,7 +26,7 @@ M.keys = {
 	{ "<leader>FK", function() require("fzf-lua").keymaps() end, mode = { "n" } },
 	{ "<leader>/", function() require("fzf-lua").live_grep() end, mode = { "n" } },
 	{ "<leader>?", function() require("fzf-lua").grep_cword() end, mode = "n" },
-	{ "<leader>?", function() require("fzf-lua").xgrep_visual() end, mode = "x" },
+	{ "<leader>?", function() require("fzf-lua").grep_visual() end, mode = "x" },
 }
 
 M.config = function()

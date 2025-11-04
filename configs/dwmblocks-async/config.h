@@ -21,7 +21,7 @@
 // Define blocks for the status feed as X(icon, cmd, interval, signal).
 #define BLOCKS(X)             \
     X("",   PATH("sb-pacman"), 60,  6)   \
-    X("", PATH("sb-nettraff"), 60,  5)   \
+    X("", PATH("sb-nettraff"), 10,  5)   \
     X("",     PATH("sb-gpuT"), 60,  4)   \
     X("",     PATH("sb-cpuT"), 60,  3)   \
     X("",      PATH("sb-Mem"), 60,  2)   \

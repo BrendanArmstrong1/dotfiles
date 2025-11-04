@@ -36,3 +36,6 @@ alias proj='cd ~/ssd/projects'
 
 alias prp='pipenv run python'
 alias cf='xclip -out - -selection clipboard >'
+
+alias monon='xrandr --output DisplayPort-2 --off'
+alias monoff='xrandr --output DisplayPort-2 --auto'

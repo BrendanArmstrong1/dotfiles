@@ -38,6 +38,7 @@ static const Rule rules[] = {
 	 *	WM_NAME(STRING) = title
 	 */
 	/* class      instance    title       tags mask     isfloating   monitor */
+	{ "zenity",     NULL,       NULL,       0,            1,           -1 },
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
 };
@@ -174,8 +175,7 @@ static const Button buttons[] = {
 	{ ClkStatusText,        0,              Button4,        sigdwmblocks,   {.i = 4 } },
 	{ ClkStatusText,        0,              Button5,        sigdwmblocks,   {.i = 5 } },
 	{ ClkClientWin,       ShiftMask,        Button1,        movemouse,      {0} },
-	{ ClkClientWin,       ShiftMask,        Button2,        togglefloating, {0} },
-	{ ClkClientWin,         AltMask,        Button3,        resizeorfacts,  {0} },
+	{ ClkClientWin,       ShiftMask,        Button2,        resizeorfacts,  {0} },
 	{ ClkClientWin,       ShiftMask,        Button3,        resizemouse,    {0} },
 	{ ClkTagBar,            0,              Button1,        view,           {0} },
 	{ ClkTagBar,            AltMask,        Button3,        toggleview,     {0} },
