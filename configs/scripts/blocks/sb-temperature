@@ -1,0 +1,104 @@
+#!/bin/sh
+
+CITY="Ottawa"
+CACHE="/tmp/weather.cache"
+LOCK="/tmp/weather.lock"
+
+case $BLOCK_BUTTON in
+    1) notify-send "$(curl -fsS --max-time 4 "wttr.in/${CITY}?0T" 2>/dev/null || echo 'Weather Unavailable')" ;;
+esac
+
+set_fg() { printf "^c%s^" "$1"; }
+reset_fg() { printf "^d^"; } 
+
+fast_fetch() {
+ curl -fsS --max-time 4 --connect-timeout 2 "wttr.in/${CITY}?format=%c+%t+%f+%w+%m" 2>/dev/null 
+}
+
+slow_refresh() {
+  (
+    flock -n 9 || exit 0
+    curl -fsS --connect-timeout 5 --max-time 12 \
+      "wttr.in/${CITY}?format=%c+%t+%f+%w+%m" 2>/dev/null \
+      && echo "$REPLY" > "$CACHE"
+  ) 9>"$LOCK"
+}
+
+gradient( ) {
+  value=$1; min=$2; max=$3; start=$4; end=$5
+  c1=${4#\#}; c2=${5#\#}
+
+  [ "$value" -lt "$min" ] && value=$min
+  [ "$value" -gt "$max" ] && value=$max
+
+  range=$((max - min))
+  offset=$((value - min))
+
+  # split channels
+  r1=$((16#${c1:0:2})); g1=$((16#${c1:2:2})); b1=$((16#${c1:4:2}))
+  r2=$((16#${c2:0:2})); g2=$((16#${c2:2:2})); b2=$((16#${c2:4:2}))
+
+  lerp() {
+    echo $(( $1 + (($2 - $1) * offset / range)))
+  }
+
+  r=$(lerp "$r1" "$r2")
+  g=$(lerp "$g1" "$g2")
+  b=$(lerp "$b1" "$b2")
+
+  printf "#%02x%02x%02x" "$r" "$g" "$b"
+}
+
+num() {
+  echo "$1" | tr -d '+°Ckm/h'
+}
+
+send_wttr_info() {
+  # wttr custom format:
+  # %t = temperature
+  # %f = feels like
+  # %w = wind
+  # %m = precipitation
+  # %c = weather symbol
+  DATA=$(fast_fetch) || DATA=""
+  if [ -z "$DATA" ];then
+    if [ -f "$CACHE" ]; then
+      DATA=$(cat "$CACHE")
+      slow_refresh &
+    else
+      echo "^c#888888^ N/A^d^"
+      exit 0
+    fi
+  else
+    echo "$DATA" > "$CACHE"
+  fi
+
+  # Split into fields
+  ICON=$(echo "$DATA" | awk '{print $1}')
+  TEMP=$(echo "$DATA" | awk '{print $2}')
+  FEELS=$(echo "$DATA" | awk '{print $3}')
+  WIND=$(echo "$DATA" | awk '{print $4}')
+  RAIN=$(echo "$DATA" | awk '{print $5}')
+
+  TNUM=$(num "$TEMP")
+  FNUM=$(num "$FEELS")
+  WNUM=$(num "${WIND:1}")
+
+
+
+  TEMP_HEX=$(gradient "$TNUM" -25 35 "#3b82f6" "#ef4444")
+  FEEL_HEX=$(gradient "$FNUM" -25 35 "#60a5fa" "#f87171")
+  WIND_HEX=$(gradient "$WNUM" 0 60 "#22d3ee" "#a855f7")
+
+  # debugging
+  # printf "ICON %s\nTEMP %s\nTEMP_HEX %s\nFEELS %s\nFEELS_HEX %s\nWIND %s\nWIND_NUM %s\nWIND_HEX %s\nRAIN %s\n" "$ICON" "$TEMP" "$TEMP_HEX" "$FEELS" "$FEEL_HEX" "$WIND"  "$WNUM" "$WIND_HEX" "$RAIN"
+
+  # Print with some color
+  printf "%s%s%s (%s%s%s) %s%s%s\n" \
+    "$(set_fg "$TEMP_HEX")" "$TNUM" "$(reset_fg)°C" \
+    "$(set_fg "$FEEL_HEX")" "$FNUM" "$(reset_fg)°C"\
+    "$(set_fg "$WIND_HEX")" "$WIND" "$(reset_fg)" 
+}
+
+send_wttr_info
+exit 0

@@ -1,6 +1,19 @@
 #!/bin/sh
 
-numOfMonitors=$( xrandr --listmonitors | awk 'NR==1{print $2}')
+numOfMonitors=$(xrandr --listmonitors | awk 'NR==1{print $2}')
 
-[ "$numOfMonitors" = "3" ] && xrandr --output HDMI-A-0 --off && xrandr --output DisplayPort-0 --set TearFree on --primary --output DisplayPort-2 --set TearFree on --left-of DisplayPort-0
-[ "$numOfMonitors" = "2" ] && xrandr --output HDMI-A-0 --auto && xrandr --output DisplayPort-0 --set TearFree on --primary --output DisplayPort-2 --set TearFree on --left-of DisplayPort-0 --output HDMI-A-0 --set TearFree on --right-of DisplayPort-0
+if [ "$numOfMonitors" = "3" ]; then
+  # Disable HDMI when all three are detected
+  xrandr \
+    --output HDMI-0 --off \
+    --output DP-0 --primary \
+    --output DP-2 --left-of DP-0
+elif [ "$numOfMonitors" = "2" ]; then
+  # Enable HDMI when only two displays are connected
+  xrandr \
+    --output HDMI-0 --auto --right-of DP-0 \
+    --output DP-0 --primary \
+    --output DP-2 --left-of DP-0
+else
+  echo "Unexpected monitor count: $numOfMonitors"
+fi

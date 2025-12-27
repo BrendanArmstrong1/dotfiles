@@ -8,7 +8,7 @@ export PATH=$PATH:$HOME/.config/scripts:$HOME/.local/bin:$HOME/.local/share/gem/
 export EDITOR=nvim
 export VISUAL=nvim
 export TERMINAL=kitty
-export BROWSER=google-chrome-stable
+export BROWSER=firefox
 
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_ALT_C_COMMAND="$FZF_CTRL_T_COMMAND"
@@ -34,4 +34,5 @@ export XINITRC="$XDG_CONFIG_HOME/X11/xinitrc"
 export EXA_COLORS="da=35"
 
 
-[[ $(fgconsole 2>/dev/null) == 1 ]] && exec startx "$XDG_CONFIG_HOME/X11/xinitrc" --vt1
+# [[ $(fgconsole 2>/dev/null) == 1 ]] && exec startx "$XDG_CONFIG_HOME/X11/xinitrc" --vt1
+[[ $(fgconsole 2>/dev/null) == 1 && -e /dev/dri/by-path/pci-0000:01:00.0-card ]] && exec startx "$XDG_CONFIG_HOME/X11/xinitrc" --vt1

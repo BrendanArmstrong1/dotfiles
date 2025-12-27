@@ -8,7 +8,7 @@ function M.on_attach()
 			local diagnostics_enabled = true
 			local completion_enabled = true -- start with completion off
 			local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-      local has_navic, navic = pcall(require, "nvim-navic")
+			local has_navic, navic = pcall(require, "nvim-navic")
 
 			if client:supports_method("textDocument/completion") then
 				local chars = {}
@@ -18,9 +18,9 @@ function M.on_attach()
 				client.server_capabilities.completionProvider.triggerCharacters = chars
 				vim.lsp.completion.enable(completion_enabled, client.id, buffer, { autotrigger = true })
 			end
-      if has_navic and client.server_capabilities.documentSymbolProvider then
-        navic.attach(client, buffer)
-      end
+			if has_navic and client.server_capabilities.documentSymbolProvider then
+				navic.attach(client, buffer)
+			end
 
 			-- toggle options
 			function Toggle_completion()

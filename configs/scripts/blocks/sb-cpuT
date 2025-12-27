@@ -7,7 +7,7 @@ esac
 
 send_cpu_info() {
  # Read from sysfs directly
-  temp_raw="$(cat /sys/class/thermal/thermal_zone0/temp)"
+  temp_raw="$(cat /sys/class/hwmon/hwmon4/temp1_input)"
   cpu_temp="$((temp_raw / 1000))"
 
   # Determine temp color
