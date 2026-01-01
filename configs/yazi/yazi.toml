@@ -21,19 +21,19 @@ cache_dir = ""
 image_delay = 30
 image_filter = "triangle"
 image_quality = 75
-# sixel_fraction = 15
+sixel_fraction = 15
 ueberzug_scale = 1
 ueberzug_offset = [0, 0, 0, 0]
 
 [opener]
 edit = [
-  { run = "$EDITOR $s", desc = "$EDITOR", block = true, for = "unix" },
+  { run = "${EDITOR:-vi} %s", desc = "$EDITOR", block = true, for = "unix" },
 ]
 open = [
-  { run = "xdg-open $s", desc = "Open", for = "linux" },
+  { run = "xdg-open %s", desc = "Open", for = "linux" },
 ]
 reveal = [
-  { run = 'xdg-open "$(dirname "$s")"', desc = "Reveal", for = "linux" },
+  { run = 'xdg-open "$(dirname "%s")"', desc = "Reveal", for = "linux" },
   # { run = 'open -R "$1"', desc = "Reveal", for = "macos" },
   # { run = 'explorer /select,"%1"', orphan = true, desc = "Reveal", for = "windows" },
   # { run = '''exiftool "$s"; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
@@ -43,7 +43,7 @@ reveal = [
 #   { run = 'ya pub extract --list %*', desc = "Extract here", for = "windows" },
 # ]
 play = [
-  { run = "mpv --force-window $s", orphan = true, for = "unix" },
+  { run = "mpv --force-window %s", orphan = true, for = "unix" },
 ]
 
 [open]
@@ -80,10 +80,6 @@ suppress_preload = false
 prepend_fetchers = [
   { id = "git", name = "*/", run = "git"},
   { id = "git", name = "*", run = "git"},
-]
-fetchers = [
-  # Mimetype
-  { id = "mime", name = "*", run = "mime", if = "!mime", prio = "high" },
 ]
 spotters = [
   { name = "*/", run = "folder" },
