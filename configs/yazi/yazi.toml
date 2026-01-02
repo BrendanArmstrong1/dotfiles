@@ -36,7 +36,7 @@ reveal = [
   { run = 'xdg-open "$(dirname "%s")"', desc = "Reveal", for = "linux" },
   # { run = 'open -R "$1"', desc = "Reveal", for = "macos" },
   # { run = 'explorer /select,"%1"', orphan = true, desc = "Reveal", for = "windows" },
-  # { run = '''exiftool "$s"; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
+  { run = '''exiftool %s; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
 ]
 # extract = [
 #   { run = 'ya pub extract --list "$@"', desc = "Extract here", for = "unix" },
@@ -49,7 +49,7 @@ play = [
 [open]
 rules = [
   # Folder
-  { name = "*/", use = ["edit", "open", "reveal"] },
+  { url = "*/", use = ["edit", "open", "reveal"] },
   # Text
   { mime = "text/*", use = ["edit", "reveal"] },
   # Image
@@ -64,7 +64,7 @@ rules = [
   # Empty file
   { mime = "inode/empty", use = ["edit", "reveal"] },
   # Fallback
-  { name = "*", use = ["open", "reveal"] },
+  { url = "*", use = ["open", "reveal"] },
 ]
 
 [tasks]
@@ -78,11 +78,11 @@ suppress_preload = false
 [plugin]
 
 prepend_fetchers = [
-  { id = "git", name = "*/", run = "git"},
-  { id = "git", name = "*", run = "git"},
+  { id = "git", url = "*/", run = "git"},
+  { id = "git", url = "*", run = "git"},
 ]
 spotters = [
-  { name = "*/", run = "folder" },
+  { url = "*/", run = "folder" },
   # Code
   { mime = "text/*", run = "code" },
   { mime = "*/{xml,javascript,wine-extension-ini}", run = "code" },
@@ -92,7 +92,7 @@ spotters = [
   # Video
   { mime = "video/*", run = "video" },
   # Fallback
-  { name = "*", run = "file" },
+  { url = "*", run = "file" },
 ]
 preloaders = [
   # Image
@@ -106,8 +106,15 @@ preloaders = [
   { mime = "font/*", run = "font" },
   { mime = "application/ms-opentype", run = "font" },
 ]
-previewers = [
-  { name = "*/", run = "folder", sync = true },
+prepend_previewers = [
+  # directories
+  { url = "*/", run = 'piper -- eza -TL=3 --color=always --icons=always --group-directories-first --no-quotes $1', sync = true },
+  # sqlite
+  { mime = "application/sqlite3", run = 'piper -- sqlite3 "$1" ".schema --indent"', sync = true },
+  # tar
+  { url = "*.tar", run = 'piper --format=url -- tar tf "$1"'},
+  # csv
+  { url = ".csv", run = 'piper -- bat -p --color=always "$1"'},
   # Code
   { mime = "text/*", run = "code" },
   { mime = "*/{xml,javascript,wine-extension-ini}", run = "code" },
@@ -123,18 +130,18 @@ previewers = [
   # Archive
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", run = "archive" },
   { mime = "application/{debian*-package,redhat-package-manager,rpm,android.package-archive}", run = "archive" },
-  { name = "*.{AppImage,appimage}", run = "archive" },
+  { url = "*.{AppImage,appimage}", run = "archive" },
   # Virtual Disk / Disk Image
   { mime = "application/{iso9660-image,qemu-disk,ms-wim,apple-diskimage}", run = "archive" },
   { mime = "application/virtualbox-{vhd,vhdx}", run = "archive" },
-  { name = "*.{img,fat,ext,ext2,ext3,ext4,squashfs,ntfs,hfs,hfsx}", run = "archive" },
+  { url = "*.{img,fat,ext,ext2,ext3,ext4,squashfs,ntfs,hfs,hfsx}", run = "archive" },
   # Font
   { mime = "font/*", run = "font" },
   { mime = "application/ms-opentype", run = "font" },
   # Empty file
   { mime = "inode/empty", run = "empty" },
   # Fallback
-  { name = "*", run = "file" },
+  { url = "*", run = 'piper -- hexyl --border=none --terminal-width=$w "$1"' },
 ]
 
 [input]
