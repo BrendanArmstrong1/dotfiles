@@ -108,7 +108,7 @@ preloaders = [
 ]
 prepend_previewers = [
   # directories
-  { url = "*/", run = 'piper -- eza -TL=3 --color=always --icons=always --group-directories-first --no-quotes $1', sync = true },
+  { url = "*/", run = 'piper -- eza -TL=2 --color=always --icons=always --group-directories-first --no-quotes $1', sync = true },
   # sqlite
   { mime = "application/sqlite3", run = 'piper -- sqlite3 "$1" ".schema --indent"', sync = true },
   # tar
