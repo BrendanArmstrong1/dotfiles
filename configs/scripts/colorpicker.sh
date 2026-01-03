@@ -1,4 +1,8 @@
 #!/bin/bash
 
 color=$(xcolor 2>/dev/null)
-[ -n color ] && echo -n "$color" | xclip -selection clipboard
+
+if [ -n "$color" ]; then
+  printf "%s" "$color" | xclip -selection clipboard
+  printf "%s" "$color" | xclip -selection primary
+fi
