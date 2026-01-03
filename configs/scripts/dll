@@ -1,0 +1,3 @@
+#!/bin/sh
+
+firefox "http://localhost:9091/transmission/web"
