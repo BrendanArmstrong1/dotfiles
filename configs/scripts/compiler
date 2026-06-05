@@ -2,8 +2,9 @@
 
 fullpath="$1"
 extension="${fullpath##*.}"
-fileroot="${fullpath%.*}"
-dir="${fullpath%/*}/"
+filename="$(basename -- "$fullpath")"
+fileroot="${filename%.*}"
+dir="$(dirname -- "$fullpath")"
 
 C_processor() {
 	root="$(pwd)"

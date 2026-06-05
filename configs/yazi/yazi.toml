@@ -33,7 +33,7 @@ open = [
   { run = "xdg-open %s", desc = "Open", for = "linux" },
 ]
 reveal = [
-  { run = 'xdg-open "$(dirname "%s")"', desc = "Reveal", for = "linux" },
+  { run = 'xdg-open $(dirname %s)', desc = "Reveal", for = "linux" },
   # { run = 'open -R "$1"', desc = "Reveal", for = "macos" },
   # { run = 'explorer /select,"%1"', orphan = true, desc = "Reveal", for = "windows" },
   { run = '''exiftool %s; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
@@ -43,7 +43,7 @@ reveal = [
 #   { run = 'ya pub extract --list %*', desc = "Extract here", for = "windows" },
 # ]
 play = [
-  { run = "mpv --force-window %s", orphan = true, for = "unix" },
+  { run = 'mpv --force-window %s', orphan = true, for = "linux" },
 ]
 
 [open]
@@ -55,7 +55,10 @@ rules = [
   # Image
   { mime = "image/*", use = ["open", "reveal"] },
   # Media
-  { mime = "{audio,video}/*", use = ["play", "reveal"] },
+  { mime = "video/*", use = ["play", "reveal"] },
+  { mime = "audio/*", use = ["play", "reveal"] },
+  { mime = "application/x-matroska", use = ["play", "reveal"] },
+  { mime = "video/x-matroska", use = ["play", "reveal"] },
   # Archive
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = ["extract", "reveal"] },
   # JSON
@@ -78,8 +81,8 @@ suppress_preload = false
 [plugin]
 
 prepend_fetchers = [
-  { id = "git", url = "*/", run = "git"},
-  { id = "git", url = "*", run = "git"},
+  { group = "git", url = "*/", run = "git"},
+  { group = "git", url = "*", run = "git"},
 ]
 spotters = [
   { url = "*/", run = "folder" },
@@ -108,7 +111,7 @@ preloaders = [
 ]
 prepend_previewers = [
   # directories
-  { url = "*/", run = 'piper -- eza -TL=2 --color=always --icons=always --group-directories-first --no-quotes $1', sync = true },
+  { url = "*/", run = 'piper -- eza -TL=1 --color=always --icons=always --group-directories-first --follow-symlinks --no-quotes "$1"', sync = true },
   # sqlite
   { mime = "application/sqlite3", run = 'piper -- sqlite3 "$1" ".schema --indent"', sync = true },
   # tar

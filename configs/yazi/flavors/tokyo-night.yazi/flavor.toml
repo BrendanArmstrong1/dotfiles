@@ -201,7 +201,7 @@ rules = [
 	# Fallback
 	{ url = "*", fg = "#c6d0f5" },
 	{ url = "*/", fg = "#7aa2f7" },
-  { name = "*/", fg = "#5d5975" }
+  { url = "*/", fg = "#5d5975" }
 ]
 
 # : }}}

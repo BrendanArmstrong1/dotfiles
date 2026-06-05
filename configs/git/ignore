@@ -15,3 +15,5 @@ S/
 !~/.vim/
 !~/.config/
 tags
+
+**/.claude/settings.local.json
