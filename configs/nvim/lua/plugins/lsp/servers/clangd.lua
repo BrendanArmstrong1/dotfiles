@@ -7,6 +7,7 @@ return {
     "--completion-style=detailed",
     "--function-arg-placeholders",
     "--fallback-style=llvm",
+    "--query-driver=/usr/bin/arm-none-eabi-*,/usr/bin/clang*,/usr/bin/gcc,/usr/bin/g++",
   },
   init_options = {
     usePlaceholders = true,

@@ -1,0 +1,15 @@
+  --target=arm-none-eabi
+  -mcpu=cortex-m4
+  -mthumb
+  -mfpu=fpv4-sp-d16
+  -mfloat-abi=hard
+  -std=gnu11
+  -DSTM32F4xx
+  -DUSE_HAL_DRIVER
+  -IInc
+  -IDrivers/STM32F4xx_HAL_Driver/Inc
+  -IDrivers/CMSIS/Include
+  -IDrivers/CMSIS/Device/ST/STM32F4xx/Include
+  -IMiddlewares/Third_Party/FreeRTOS/Source/include
+  -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2
+  -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F
