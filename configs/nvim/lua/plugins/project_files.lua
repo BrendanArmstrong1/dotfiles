@@ -1,29 +1,29 @@
 return {
 
-	-- auto rooting
-	{
-		"ahmedkhalf/project.nvim",
-		event = "BufReadPost",
-		config = function()
-			require("project_nvim").setup({
-				manual_mode = false,
-				detection_methods = { "lsp", "pattern" },
-				patterns = {
-					"main.py",
-					".git",
-					"_darcs",
-					".hg",
-					".bzr",
-					".svn",
-					"Makefile",
-					"package.json",
-					"Cargo.toml",
-				},
-				ignore_lsp = {},
-				exclude_dirs = { "~/ssd/Rust/rustlings/" },
-			})
-		end,
-	},
+	-- -- auto rooting
+	-- {
+	-- 	"ahmedkhalf/project.nvim",
+	-- 	event = "BufReadPost",
+	-- 	config = function()
+	-- 		require("project_nvim").setup({
+	-- 			manual_mode = false,
+	-- 			detection_methods = { "lsp", "pattern" },
+	-- 			patterns = {
+	-- 				"main.py",
+	-- 				".git",
+	-- 				"_darcs",
+	-- 				".hg",
+	-- 				".bzr",
+	-- 				".svn",
+	-- 				"Makefile",
+	-- 				"package.json",
+	-- 				"Cargo.toml",
+	-- 			},
+	-- 			ignore_lsp = {},
+	-- 			exclude_dirs = { "~/ssd/Rust/rustlings/" },
+	-- 		})
+	-- 	end,
+	-- },
 
 	-- better `inc-rename`
 	{

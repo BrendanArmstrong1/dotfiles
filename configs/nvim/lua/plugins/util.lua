@@ -106,7 +106,7 @@ return {
 			{ "gsj", function() require('treesj').join() end },
       { "gm", function() require('treesj').toggle({ split = { recursive = true } }) end },
 		},
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		dependencies = { { "nvim-treesitter/nvim-treesitter", branch = "main" } },
 		config = function()
 			require("treesj").setup({
 				-- Use default keymaps
