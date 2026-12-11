@@ -171,8 +171,8 @@ vim.o.foldopen = add({
 o.foldlevel = 99
 o.foldlevelstart = 10
 o.foldmethod = "expr"
-o.foldexpr = "nvim_treesitter#foldexpr()"
-o.foldtext = "v:lua.folds()"
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+o.foldtext = "" -- show the folded line with its highlighting
 
 vim.o.wildmode = "longest:full,full,noselect" -- Command-line completion mode
 -- vim.o.wildcharm = api.nvim_eval([[char2nr("\<C-Z>")]]) -- FIXME: what's the correct way to do this?

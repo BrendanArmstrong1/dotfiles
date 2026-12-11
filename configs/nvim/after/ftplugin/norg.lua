@@ -1,8 +1,4 @@
-vim.opt.textwidth = 80
-vim.opt.autoindent = false
-vim.o.autowriteall = true
-
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-	pattern = { "*.norg" },
-	command = "set conceallevel=3",
-})
+vim.opt_local.textwidth = 80
+vim.opt_local.autoindent = false
+vim.o.autowriteall = true -- global-only option
+vim.opt_local.conceallevel = 3

@@ -75,14 +75,6 @@ function M.config()
 					end,
 					color = { fg = "#ff9e64" },
 				},
-				function()
-					return require("messages.view").status
-				end,
-				{
-					function()
-						return require("util.dashboard").status()
-					end,
-				},
 			},
 			-- lualine_y = { progress },
 			lualine_y = {},

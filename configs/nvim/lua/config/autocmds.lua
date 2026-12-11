@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd("WinClosed", {
   group = augroup("nesting_close"),
 	callback = function()
 		local winnr = tonumber(vim.fn.expand("<amatch>"))
-		vim.schedule_wrap(tab_win_closed(winnr))
+		tab_win_closed(winnr) -- schedules its own work
 	end,
 	nested = true,
 })
@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup("highlight_yank"),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
 

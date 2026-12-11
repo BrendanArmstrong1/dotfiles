@@ -4,11 +4,11 @@ vim.g.c_comment_strings = 1
 vim.g.c_no_c11 = 1
 vim.g.c_no_c99 = 1
 vim.g.c_no_if0 = 1
-vim.o.expandtab = true -- expand tabs into spaces on save
-vim.o.softtabstop = 2
-vim.o.tabstop = 2 -- Number of spaces tabs count for
-vim.o.shiftround = true -- Round indent
-vim.o.shiftwidth = 2 -- Size of an indent
+vim.bo.expandtab = true -- expand tabs into spaces on save
+vim.bo.softtabstop = 2
+vim.bo.tabstop = 2 -- Number of spaces tabs count for
+vim.o.shiftround = true -- Round indent (global-only option)
+vim.bo.shiftwidth = 2 -- Size of an indent
 
 vim.g.ale_c_clangformat_style_option = [[
 {

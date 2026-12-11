@@ -52,8 +52,8 @@ function M.on_attach()
       map("<leader>li", "LspInfo", { desc = "Lsp Info" })
       map("<leader>ca", vim.lsp.buf.code_action, { desc = "Code Action", mode = { "n", "v" }, has = "codeAction" })
       map("<leader>cf", "ALEFix", { desc = "Format Document", has = "documentFormatting" })
-      map("[<CR>", function() vim.diagnostic.jump({count=1, float=true}) end, { desc = "goto previous diagnostic", mode = { "n" } })
-      map("]<CR>", function() vim.diagnostic.jump({count=-1, float=true}) end, { desc = "goto next diagnostic", mode = { "n" } })
+      map("[<CR>", function() vim.diagnostic.jump({count=-1, float=true}) end, { desc = "goto previous diagnostic", mode = { "n" } })
+      map("]<CR>", function() vim.diagnostic.jump({count=1, float=true}) end, { desc = "goto next diagnostic", mode = { "n" } })
 			--stylua: ignore end
 		end,
 	})

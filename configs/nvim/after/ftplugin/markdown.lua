@@ -1,4 +1,4 @@
-vim.opt.textwidth = 80
-vim.opt.autoindent = false
-vim.opt.autowriteall = true
+vim.opt_local.textwidth = 80
+vim.opt_local.autoindent = false
+vim.o.autowriteall = true -- global-only option
 
