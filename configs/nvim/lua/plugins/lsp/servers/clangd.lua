@@ -19,7 +19,7 @@ return {
   },
   on_attach = function(client, bufnr)
     -- Enable inlay hints if supported
-    if client.supports_method("textDocument/inlayHint") then
+    if client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
     end
   end,

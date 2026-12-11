@@ -3,7 +3,7 @@ table.unpack = table.unpack or unpack -- 5.1 compatibility
 local M = {}
 
 local function get_color(attr, group)
-	local gui = vim.fn.has("termguicolors") and vim.api.nvim_get_option("termguicolors")
+	local gui = vim.o.termguicolors
 	local fam = gui and "gui" or "cterm"
 	local pat = gui and "^#[a-f0-9]+" or "^[0-9]+$"
 	local code = vim.fn.synIDattr(vim.fn.synIDtrans(vim.fn.hlID(group)), attr, fam)
@@ -54,7 +54,7 @@ M.complete_word = function()
 	require("fzf-lua").fzf_exec(function(fzf_cb)
 		coroutine.wrap(function()
 			local co = coroutine.running()
-			local dictionary = vim.split(vim.api.nvim_get_option("dictionary"), ",", { plain = true })
+			local dictionary = vim.split(vim.o.dictionary, ",", { plain = true })
 			for _, dict in ipairs(dictionary) do
 				for line in io.lines(dict) do
 					fzf_cb(line, function()
