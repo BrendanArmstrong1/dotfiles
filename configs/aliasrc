@@ -1,8 +1,8 @@
 # Aliases for terminal
 
-alias la='eza -a --color=automatic --icons'
+alias la='eza -a --color=auto --icons'
 #alias ll='ls -alh --color=auto'
-alias ll='eza -lah --color=automatic --icons'
+alias ll='eza -lah --color=auto --icons'
 alias lt='eza --tree --level=2 --long --icons --git'
 
 alias df='df -h'
