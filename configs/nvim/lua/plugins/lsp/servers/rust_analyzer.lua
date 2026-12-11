@@ -7,7 +7,8 @@ return {
         loadOutDirsFromCheck = true,
         runBuildScripts = true,
       },
-      checkOnSave = {
+      checkOnSave = true,
+      check = {
         allFeatures = true,
         command = "clippy",
         extraArgs = { "--no-deps" },
