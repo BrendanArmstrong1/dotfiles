@@ -14,7 +14,7 @@
 # Defaults
 [user]
 	name = Brendan Armstrong
-	email = brendanarmstrong@protonmail.com
+	email = brendan.armstrong@adtran.com
 [gpg]
   format = ssh
 [commit]
