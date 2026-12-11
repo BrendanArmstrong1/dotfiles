@@ -1,6 +1,6 @@
 return {
 	{
-		"norcalli/nvim-colorizer.lua",
+		"catgoose/nvim-colorizer.lua",
 		cmd = {
 			"ColorizerAttachToBuffer",
 			"ColorizerToggle",
@@ -8,7 +8,7 @@ return {
 		-- #661
     -- Blue
 		config = function()
-			require("colorizer").setup(nil, {names = false})
+			require("colorizer").setup({ user_default_options = { names = false } })
 		end,
 	},
 }
