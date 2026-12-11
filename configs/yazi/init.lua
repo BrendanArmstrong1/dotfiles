@@ -29,7 +29,7 @@ Header:children_add(function()
 end, 500, Header.LEFT)
 
 require("full-border"):setup({
-	type = ui.Border.ROUNDED,
+	set = "rounded",
 })
 
 require("fg"):setup({

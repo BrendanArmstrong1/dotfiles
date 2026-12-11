@@ -1,31 +1,31 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "1db18bb"
-hash = "c8d30a70659f1b880407e61c564ab4e8"
+rev = "bebf713"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:chmod"
-rev = "1db18bb"
-hash = "f0c8c378184d5f8abd1b095a443d336d"
+rev = "bebf713"
+hash = "87472b05a8c420100f6a2b9cde1e7746"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:diff"
-rev = "1db18bb"
-hash = "8b1af6b5a69797ee951f2a80ce570818"
+rev = "bebf713"
+hash = "14558d2829c0aa05e99c57de8f74d199"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "1db18bb"
-hash = "eff8ff12fa4e5f035a10d8aeeb4c258d"
+rev = "bebf713"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:jump-to-char"
-rev = "1db18bb"
+rev = "bebf713"
 hash = "7a4b4237223aaa94e589d1c01a23542a"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "1db18bb"
+rev = "bebf713"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
@@ -35,8 +35,8 @@ hash = "92fbb5483657fa7976cdf4e0104e18e0"
 
 [[plugin.deps]]
 use = "DreamMaoMao/fg"
-rev = "b9fb819"
-hash = "7d62f2eae04f77d13a21917c169b151b"
+rev = "629ee22"
+hash = "a8957dde2e30c23a345883cf9e1e9217"
 
 [[plugin.deps]]
 use = "dedukun/relative-motions"
@@ -45,8 +45,8 @@ hash = "e02a788e5b8ae0fb47fd0193dda589cc"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:piper"
-rev = "1db18bb"
-hash = "384464b6df8cb807425c521f8cd790f3"
+rev = "bebf713"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
 
 [[flavor.deps]]
 use = "BennyOe/tokyo-night"
