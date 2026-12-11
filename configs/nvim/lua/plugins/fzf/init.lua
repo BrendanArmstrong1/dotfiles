@@ -12,6 +12,8 @@ M.keys = {
 	{ "<leader>fI", function() require("fzf-lua").lsp_workspace_symbols() end, mode = { "n" } },
 	{ "<leader>fd", function() require("fzf-lua").diagnostics_document() end, mode = { "n" } },
 	{ "<leader>FD", function() require("fzf-lua").diagnostics_workspace() end, mode = { "n" } },
+	{ "<leader>fe", function() require("plugins.fzf.workspace_errors").pick() end, desc = "Workspace errors (python, rust, C)" },
+	{ "<leader>FE", function() require("plugins.fzf.workspace_errors").pick({ all = true }) end, desc = "Workspace errors+warnings" },
 	{ "<leader>fs", function() require("fzf-lua").git_status() end, mode = { "n" } },
 	{ "<leader>fgg", function() require("fzf-lua").git_commits() end, mode = { "n" } },
 	{ "<leader>fgs", function() require("fzf-lua").git_stash() end, mode = { "n" } },
